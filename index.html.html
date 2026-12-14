@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lernkarten Magnetisches Feld</title>
+<meta name="claude:search" content="Lernkarten zum Thema Magnetisches Feld für die Physik-Klausur: Feldvergleich, Teilchenbahnen, Halleffekt, Wien-Filter und Schraubenbahn des Protons. Karte antippen zum Umdrehen, Fortschritt markieren, nach Aufgabe filtern. Ähnlich wie Karteikarten oder Anki.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Literata:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef2f6;--grid:#d9e1ea;--ink:#16263a;--mute:#5b6b7d;--card:#fff;--back:#fdfbf3;--acc:#1b5fa8;--ok:#1f7a4d;--no:#b5452f;--line:#c9d4e0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1824;--grid:#182536;--ink:#e6edf5;--mute:#93a4b6;--card:#172435;--back:#1d2a3a;--acc:#6fb0f0;--ok:#5fcf99;--no:#f08a73;--line:#2c3e53}}
+:root[data-theme="dark"]{--bg:#0f1824;--grid:#182536;--ink:#e6edf5;--mute:#93a4b6;--card:#172435;--back:#1d2a3a;--acc:#6fb0f0;--ok:#5fcf99;--no:#f08a73;--line:#2c3e53}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:"Literata",Georgia,serif;line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font:700 1.6rem/1.15 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:.9rem}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}
+.chip{font:500 .85rem "Bricolage Grotesque",system-ui,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 13px;white-space:nowrap;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.stat{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mute);margin-bottom:14px}
+.scene{perspective:1200px;height:min(460px,62vh);min-height:320px}
+.card{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:6px;padding:20px 20px 16px;display:flex;flex-direction:column;background:var(--card);box-shadow:0 1px 0 var(--line),0 6px 0 -3px var(--card),0 7px 0 -3px var(--line)}
+.back{transform:rotateY(180deg);background:var(--back)}
+.tag{font:500 .8rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--acc);margin-bottom:10px}
+.q{font:600 1.3rem/1.35 "Literata",Georgia,serif;margin:auto 0}
+.a{overflow-y:auto;font-size:1rem;margin:auto 0}
+.a p{margin:0 0 .6em}.a b{color:var(--acc)}
+.f{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--bg);border-left:3px solid var(--acc);padding:8px 12px;margin:.5em 0;font-size:1.02rem}
+.hint{font-size:.78rem;color:var(--mute);text-align:center;margin-top:auto;padding-top:8px}
+.row{display:flex;gap:8px;margin-top:16px}
+.btn{flex:1;font:500 1rem "Bricolage Grotesque",system-ui,sans-serif;padding:13px 8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.no{border-color:var(--no);color:var(--no)}.btn.ok{border-color:var(--ok);color:var(--ok)}
+.btn.sm{flex:0 0 auto;padding:13px 16px}
+.tools{display:flex;gap:8px;margin-top:8px}
+.tools .btn{font-size:.85rem;padding:9px 6px;color:var(--mute)}
+.done{text-align:center;padding:60px 16px}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.card,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Magnetisches Feld</h1>
+<p class="sub">Klausur Nr. 2 · Lernkarten zu Aufgabe 1 bis 5</p>
+<div class="chips" id="chips" role="group" aria-label="Aufgabe wählen"></div>
+<div class="bar"><i id="prog"></i></div>
+<div class="stat"><span id="pos"></span><span id="score"></span></div>
+<div id="stage"></div>
+<div class="row" id="ctl">
+<button class="btn sm" id="prev" aria-label="Vorherige Karte">‹</button>
+<button class="btn no" id="no">Nochmal</button>
+<button class="btn ok" id="ok">Gewusst</button>
+<button class="btn sm" id="next" aria-label="Nächste Karte">›</button>
+</div>
+<div class="tools">
+<button class="btn" id="shuf">Mischen</button>
+<button class="btn" id="open">Nur offene Karten</button>
+<button class="btn" id="reset">Zurücksetzen</button>
+</div>
+</main>
+<script>
+var T={1:"Aufgabe 1 · Felder vergleichen",2:"Aufgabe 2 · Teilchenbahnen",3:"Aufgabe 3 · Halleffekt",4:"Aufgabe 4 · Wien-Filter",5:"Aufgabe 5 · Schraubenbahn"};
+var D=[
+[1,"Welche Feldquellen hat das elektrische Feld, welche das magnetische?","<p><b>E-Feld:</b> Quellenfeld. Feldlinien beginnen bei + und enden bei −. Elektrische Monopole existieren.</p><p><b>B-Feld:</b> Wirbelfeld. Feldlinien sind geschlossen (außerhalb vom Nord- zum Südpol). Es gibt keine magnetischen Monopole.</p>"],
+[1,"Auf welche Ladungen wirkt die Kraft im E-Feld, auf welche im B-Feld?","<p><b>E-Feld:</b> auf alle Ladungen, auch ruhende. Die Kraft ist parallel bzw. antiparallel zu den Feldlinien.</p><div class='f'>F<sub>el</sub> = q · E</div><p><b>B-Feld:</b> nur auf bewegte Ladungen (v ≠ 0, nicht parallel zu B). Die Kraft steht senkrecht zu v und zu B (Lorentzkraft).</p>"],
+[2,"(I) Ne<sup>+</sup>-Ion tritt senkrecht zu E-Feldlinien (nach links) ein. Welche Bahn?","<p><b>Parabelbahn</b> nach links, in Richtung der Feldlinien.</p><p>Die konstante Kraft F<sub>el</sub> = e · E beschleunigt gleichmäßig nach links. Die Geschwindigkeit v<sub>0</sub> nach oben bleibt konstant.</p>"],
+[2,"(II) Elektron fliegt parallel zu E-Feldlinien nach oben. Welche Bahn?","<p><b>Gerade Bahn</b> nach oben, gleichmäßig abgebremst (evtl. Umkehrpunkt).</p><p>Das Elektron ist negativ, also zeigt F<sub>el</sub> = −e · E entgegen der Feldrichtung, nach unten und damit gegen die Bewegung.</p>"],
+[2,"(III) Proton fliegt senkrecht zu B-Feldlinien (in die Zeichenebene). Welche Bahn?","<p><b>Kreisbahn</b> (Halbkreis) entgegen dem Uhrzeigersinn, nach links gekrümmt.</p><p>Nach der Rechte-Hand-Regel wirkt F<sub>L</sub> = e · v<sub>0</sub> · B senkrecht zu v nach links, als Zentripetalkraft.</p>"],
+[2,"(IV) He<sup>2+</sup> fliegt parallel zu den B-Feldlinien. Welche Bahn?","<p><b>Gerade Bahn</b> mit konstanter Geschwindigkeit v<sub>0</sub>.</p><div class='f'>F<sub>L</sub> = q · v<sub>0</sub> · B · sin(0°) = 0</div><p>Es wirkt keine Kraft.</p>"],
+[3,"Was ist der Halleffekt?","<p>Ein stromdurchflossenes Plättchen (Breite b, Dicke d) liegt senkrecht in einem homogenen B-Feld. Quer zur Strom- und Feldrichtung entsteht eine messbare Spannung, die <b>Hall-Spannung U<sub>H</sub></b>.</p>"],
+[3,"Halleffekt, Schritt 1: Wie werden die Leitungselektronen abgelenkt?","<p>Die Elektronen driften mit v<sub>D</sub> entgegen der technischen Stromrichtung. Das senkrechte B-Feld erzeugt die Lorentzkraft</p><div class='f'>F<sub>L</sub> = e · v<sub>D</sub> · B</div><p>Sie lenkt die Elektronen zu einer Kante ab (im Beispiel nach oben).</p>"],
+[3,"Halleffekt, Schritt 2: Was passiert durch die Ablenkung an den Kanten?","<p>An einer Kante entsteht ein Elektronenüberschuss (negativ), an der anderen ein Mangel (positiv). Dazwischen baut sich ein homogenes Querfeld E<sub>H</sub> auf:</p><div class='f'>U<sub>H</sub> = E<sub>H</sub> · b</div>"],
+[3,"Halleffekt, Schritt 3: Wie lautet das Kräftegleichgewicht und die Formel für U<sub>H</sub>?","<p>Die Trennung endet bei F<sub>el</sub> = F<sub>L</sub>:</p><div class='f'>e · E<sub>H</sub> = e · v<sub>D</sub> · B</div><div class='f'>U<sub>H</sub> = v<sub>D</sub> · B · b</div>"],
+[3,"Wozu nutzt man den Halleffekt zur Messung?","<p>U<sub>H</sub> ist direkt proportional zur Flussdichte B. Mit einer <b>Hall-Sonde</b> lässt sich die Magnetfeldstärke bestimmen.</p>"],
+[4,"Wien-Filter: Obere Platte +, untere −. Elektronen fliegen nach rechts. Wohin muss das B-Feld zeigen?","<p>E zeigt nach unten, daher wirkt F<sub>el</sub> auf die Elektronen nach <b>oben</b>.</p><p>F<sub>L</sub> muss nach <b>unten</b> zeigen. Mit der Linke-Hand-Regel (Daumen: v<sub>0</sub> nach rechts, Mittelfinger: F<sub>L</sub> nach unten) zeigt B <b>in die Zeichenebene hinein (⊗)</b>.</p>"],
+[4,"Wien-Filter: Bedingung für unabgelenkten Durchflug?","<div class='f'>F<sub>L</sub> = F<sub>el</sub></div><div class='f'>e · v<sub>0</sub> · B = e · E</div><div class='f'>v<sub>0</sub> · B = U / d</div>"],
+[4,"Berechne B: U = 1200 V, d = 0,080 m, v<sub>0</sub> = 1,80 · 10<sup>7</sup> m/s","<div class='f'>B = U / (d · v<sub>0</sub>)</div><div class='f'>B = 1200 / (0,080 · 1,80 · 10<sup>7</sup>) T ≈ 8,33 · 10<sup>−4</sup> T</div><p><b>B ≈ 0,83 mT</b></p>"],
+[4,"Wien-Filter: Wohin werden Elektronen mit v &lt; v<sub>0</sub> abgelenkt, und warum?","<p>F<sub>el</sub> = e · E ist von v unabhängig und bleibt konstant. F<sub>L</sub> = e · v · B wächst mit v.</p><p>Bei v &lt; v<sub>0</sub> gilt F<sub>L</sub> &lt; F<sub>el</sub>. Die Elektronen werden sofort <b>nach oben</b> (zur positiven Platte) abgelenkt.</p>"],
+[5,"Proton auf Schraubenbahn: Wie berechnest du die Geschwindigkeit v? (B = 35,0 mT, r = 6,80 m, α = 67°)","<p>Lorentzkraft = Zentripetalkraft mit v<sub>s</sub> = v · sin(α):</p><div class='f'>q · v<sub>s</sub> · B = m<sub>p</sub> · v<sub>s</sub>² / r ⇒ v<sub>s</sub> = q · B · r / m<sub>p</sub></div><div class='f'>v<sub>s</sub> ≈ 2,280 · 10<sup>7</sup> m/s</div><div class='f'>v = v<sub>s</sub> / sin(67°) ≈ <b>2,48 · 10<sup>7</sup> m/s</b></div>"],
+[5,"Proton auf Schraubenbahn: Wie berechnest du die Umlaufdauer T?","<div class='f'>T = 2π · r / v<sub>s</sub> = 2π · m<sub>p</sub> / (q · B)</div><div class='f'>T = 2π · 6,80 m / (2,280 · 10<sup>7</sup> m/s) ≈ <b>1,87 µs</b></div>"],
+[5,"Gegeben: Konstanten für Aufgaben mit Elektron und Proton","<p>e = 1,60 · 10<sup>−19</sup> C</p><p>m<sub>e</sub> = 9,11 · 10<sup>−31</sup> kg</p><p>m<sub>p</sub> = 1,67 · 10<sup>−27</sup> kg</p>"]
+].map(function(c,i){return{id:i,t:c[0],q:c[1],a:c[2]}});
+var topic=0,deck=[],idx=0,known={},onlyOpen=false,flipped=false;
+var $=function(i){return document.getElementById(i)};
+function build(){
+ deck=D.filter(function(c){return (!topic||c.t===topic)&&(!onlyOpen||!known[c.id])});
+ if(idx>=deck.length)idx=0;render();
+}
+function chips(){
+ var h='<button class="chip" data-t="0" aria-pressed="'+(topic===0)+'">Alle</button>';
+ for(var k in T)h+='<button class="chip" data-t="'+k+'" aria-pressed="'+(topic==k)+'">'+T[k]+'</button>';
+ $('chips').innerHTML=h;
+}
+function render(){
+ flipped=false;
+ var total=D.filter(function(c){return !topic||c.t===topic}),kn=total.filter(function(c){return known[c.id]}).length;
+ $('prog').style.width=(total.length?kn/total.length*100:0)+'%';
+ $('score').textContent=kn+' von '+total.length+' gewusst';
+ $('open').textContent=onlyOpen?'Alle Karten':'Nur offene Karten';
+ if(!deck.length){
+  $('pos').textContent='';
+  $('stage').innerHTML='<div class="done"><h2>Alles gewusst</h2><p>Setze zurück oder zeige wieder alle Karten.</p></div>';
+  $('ctl').style.display='none';return;
+ }
+ $('ctl').style.display='flex';
+ var c=deck[idx];
+ $('pos').textContent='Karte '+(idx+1)+' von '+deck.length;
+ $('stage').innerHTML='<div class="scene"><div class="card" id="card" tabindex="0" role="button" aria-label="Karte umdrehen"><div class="face"><div class="tag">'+T[c.t]+'</div><div class="q">'+c.q+'</div><div class="hint">Antippen zum Umdrehen</div></div><div class="face back"><div class="tag">Antwort</div><div class="a">'+c.a+'</div></div></div></div>';
+ $('card').onclick=flip;
+}
+function flip(){flipped=!flipped;$('card').classList.toggle('flip',flipped)}
+function go(d){if(!deck.length)return;idx=(idx+d+deck.length)%deck.length;render()}
+function mark(v){
+ if(!deck.length)return;
+ var c=deck[idx];known[c.id]=v;
+ if(onlyOpen&&v){deck.splice(idx,1);if(idx>=deck.length)idx=0;render()}else go(1);
+}
+$('chips').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;topic=+b.dataset.t;idx=0;chips();build()};
+$('next').onclick=function(){go(1)};$('prev').onclick=function(){go(-1)};
+$('ok').onclick=function(){mark(true)};$('no').onclick=function(){mark(false)};
+$('shuf').onclick=function(){for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t}idx=0;render()};
+$('open').onclick=function(){onlyOpen=!onlyOpen;idx=0;build()};
+$('reset').onclick=function(){known={};onlyOpen=false;idx=0;build()};
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
+ else if((e.key===' '||e.key==='Enter')&&e.target.tagName!=='BUTTON'){e.preventDefault();if($('card'))flip()}
+});
+chips();build();
+</script>
+</body>
+</html>
